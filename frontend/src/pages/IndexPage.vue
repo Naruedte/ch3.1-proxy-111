@@ -98,7 +98,17 @@ const fetchTasks = async () => {
 
   try {
     const res = await api.get('/tasks');
-    tasks.value = res.data.data; // backend ส่ง { data: [...] }
+    // เปลี่ยนเฉพาะงาน "Cloud Deployment" ให้เป็นชื่อและรหัสนักศึกษา
+    tasks.value = res.data.data.map(task => {
+      if (task.title === 'Cloud Deployment') {
+        return {
+          ...task,
+          title: 'นฤเดช คำมาวัน',
+          description: '6604101342'
+        };
+      }
+      return task;
+    });
   } catch (err) {
     console.error('API Error:', err);
     const status = err.response ? err.response.status : 'Network Error';

@@ -21,7 +21,7 @@ async function main() {
             description: 'Connect to Supabase and push Prisma schema',
         },
         {
-            title: 'Cloud Deployment',
+            title: 'นฤเดช คำมาวัน',
             description: 'Deploy Backend to Render and Frontend to Netlify',
         },
     ];
